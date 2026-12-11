@@ -30,7 +30,10 @@ public class EmployeeOnboarding {
             t3.join();
 
             long end = System.currentTimeMillis();
+
+            System.out.println("Employee onboarding completed");
             System.out.println("Total time to complete employee process "+ (end - start) + " ms");
+
         }catch (InterruptedException e){
             System.err.println("InterruptedException occurred "+e);
         }catch (Exception e){
@@ -40,23 +43,35 @@ public class EmployeeOnboarding {
 
 
     public static void createEmployee(String emp) {
+        long start = System.currentTimeMillis();
         sleep(3000);
+        long end = System.currentTimeMillis();
         System.out.println("Employee created " + emp);
+        System.out.println("Thread name " + Thread.currentThread().getName());
+        System.out.println("Total time taken for creating employee " + (end-start) + " ms");
     }
 
     public static void createCorporateEmail(String emp) {
+        long start = System.currentTimeMillis();
         sleep(5000);
+        long end = System.currentTimeMillis();
         System.out.println("Email created for " + emp);
+        System.out.println("Thread name " + Thread.currentThread().getName());
+        System.out.println("Total time taken for creating email " + (end-start) + " ms");
     }
 
     public static void assignApplicationAccess(String emp) {
+        long start = System.currentTimeMillis();
         sleep(2000);
+        long end = System.currentTimeMillis();
         System.out.println("Roles assigned for " + emp);
+        System.out.println("Thread name " + Thread.currentThread().getName());
+        System.out.println("Total time taken for assigning roles " + (end-start) + " ms");
     }
 
     private static void sleep(int sleep) {
         try {
-            Thread.sleep(3000);
+            Thread.sleep(sleep);
         }catch(InterruptedException e) {
             throw new RuntimeException(e);
         }
