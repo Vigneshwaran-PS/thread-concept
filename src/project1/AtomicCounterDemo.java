@@ -4,7 +4,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class AtomicCounterDemo {
 
-    private static volatile AtomicInteger counter = new AtomicInteger(0);
+    private static final AtomicInteger counter = new AtomicInteger(0);
 
     // volatile alone wont provide thread safe, it only provides visibility
     public static void main(String[] args) throws InterruptedException {
