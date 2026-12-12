@@ -35,7 +35,7 @@ public class AtomicCounterDemo {
         System.out.println("Counter "+counter);
     }
 
-    private synchronized static void increment() {
+    private  static void increment() {
         counter.incrementAndGet();
     }
 }
