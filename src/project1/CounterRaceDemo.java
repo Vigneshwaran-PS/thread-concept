@@ -28,7 +28,7 @@ public class CounterRaceDemo {
 
     }
 
-    public static void increment(){
+    public synchronized static void increment(){
         for (int i = 0; i < 200000; i++) {
             counter++;
         }
