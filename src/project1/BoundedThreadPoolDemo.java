@@ -26,6 +26,8 @@ public class BoundedThreadPoolDemo {
                 System.err.println("Exception occured: "+e);
             }
         }
+
+        threadPoolExecutor.shutdown();
     }
 
     private static void test(int task) {
