@@ -4,6 +4,7 @@ public class VolatileCounterDemo {
 
     private static volatile int counter = 0;
 
+    // volatile alone wont provide thread safe, it only provides visibility
     public static void main(String[] args) throws InterruptedException {
 
         Thread t1 = new Thread(
@@ -32,7 +33,7 @@ public class VolatileCounterDemo {
         System.out.println("Counter "+counter);
     }
 
-    private static void increment() {
+    private synchronized static void increment() {
         counter++;
     }
 }
