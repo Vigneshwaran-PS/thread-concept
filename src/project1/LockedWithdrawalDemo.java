@@ -36,7 +36,9 @@ public class LockedWithdrawalDemo {
         }catch (Exception e){
             System.err.println("Exception occurred "+ e);
         }finally {
-            lock.unlock();
+            if(lock.isHeldByCurrentThread()){
+                lock.unlock();
+            }
         }
     }
 
