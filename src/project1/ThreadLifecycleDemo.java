@@ -19,9 +19,10 @@ public class ThreadLifecycleDemo {
 
         t1.start();
 
-        Thread.sleep(1000);
-
-        System.out.println("Thread state 4 "+ t1.getState());
+        for (int i = 0; i < 10; i++) {
+            Thread.sleep(100);
+            System.out.println("Thread state 4 "+ t1.getState());
+        }
 
         t1.join();
 
