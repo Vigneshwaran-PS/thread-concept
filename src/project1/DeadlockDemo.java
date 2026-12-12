@@ -1,5 +1,7 @@
 package project1;
 
+import java.lang.management.ManagementFactory;
+import java.util.Arrays;
 import java.util.concurrent.CountDownLatch;
 
 public class DeadlockDemo {
@@ -13,14 +15,19 @@ public class DeadlockDemo {
         Thread t1 = new Thread(() -> method(a,b,countDownLatch));
         Thread t2 = new Thread(() -> method(b,a,countDownLatch));
 
+        t1.setDaemon(true);
+        t2.setDaemon(true);
+
         t1.start();
         t2.start();
-
+        
         for (int i = 0; i < 10; i++) {
             Thread.sleep(100);
             System.out.println("T1 status : " + t1.getState());
             System.out.println("T2 status : " + t2.getState());
         }
+
+        System.out.println(Arrays.toString(ManagementFactory.getThreadMXBean().findDeadlockedThreads()));
 
     }
 
