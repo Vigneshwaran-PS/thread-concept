@@ -1,39 +1,50 @@
 package project1;
 
-import java.util.concurrent.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class OrderPaymentDemo {
 
-    public static void main(String[] args) throws ExecutionException, InterruptedException {
+    public static void main(String[] args) {
+        ExecutorService executor = Executors.newFixedThreadPool(2);
 
-        ExecutorService executorService = Executors.newFixedThreadPool(2);
-
-        CompletableFuture<String> orderFuture = CompletableFuture.supplyAsync(
-                OrderPaymentDemo::fetchOrder,executorService)
-                .thenCompose(OrderPaymentDemo::fetchTransaction);
-
-        String order = orderFuture.join();
-        System.out.println("Order : "+order);
-
-        executorService.shutdown();
-    }
-
-    private static CompletableFuture<String> fetchTransaction(Integer orderId) {
         try {
-            Thread.sleep(3000);
-            return CompletableFuture.supplyAsync(
-                    () -> "Order and payment details found");
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            CompletableFuture<String> paymentFuture = fetchOrderAsync(executor)
+                    .thenCompose(orderId -> fetchPaymentAsync(orderId, executor));
+
+            System.out.println(paymentFuture.join());
+        } finally {
+            executor.shutdown();
         }
     }
 
-    private static Integer fetchOrder() {
+    private static CompletableFuture<Integer> fetchOrderAsync(
+            ExecutorService executor) {
+        return CompletableFuture.supplyAsync(() -> {
+            System.out.println("Fetching order on " + Thread.currentThread().getName());
+            sleep(1_000);
+            System.out.println("Order found: 123");
+            return 123;
+        }, executor);
+    }
+
+    private static CompletableFuture<String> fetchPaymentAsync(
+            int orderId, ExecutorService executor) {
+        return CompletableFuture.supplyAsync(() -> {
+            System.out.println("Fetching payment for order " + orderId
+                    + " on " + Thread.currentThread().getName());
+            sleep(2_000);
+            return "Payment found for order " + orderId;
+        }, executor);
+    }
+
+    private static void sleep(long millis) {
         try {
-            Thread.sleep(1000);
-            return 100;
+            Thread.sleep(millis);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Lookup interrupted", e);
         }
     }
 }
