@@ -22,12 +22,15 @@ public class SemaphoreDemo {
     private static void test(int task) {
         try {
             semaphore.acquire();
-            Thread.sleep(1000);
-            System.out.println("Task : "+task + " Thread name: "+Thread.currentThread().getName());
+            try {
+                System.out.println("Call " + task + " started");
+                Thread.sleep(1_000);
+                System.out.println("Call " + task + " finished");
+            } finally {
+                semaphore.release();
+            }
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }finally {
-            semaphore.release();
+            Thread.currentThread().interrupt();
         }
     }
 
