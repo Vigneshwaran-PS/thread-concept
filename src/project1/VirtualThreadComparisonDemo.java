@@ -11,7 +11,7 @@ public class VirtualThreadComparisonDemo {
 
         long start = System.nanoTime();
 
-        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+        try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
             for (int i = 0; i < 6; i++) {
                 int task = i;
                 executor.execute(() -> test(task));
