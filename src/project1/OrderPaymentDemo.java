@@ -11,7 +11,8 @@ public class OrderPaymentDemo {
 
         try {
             CompletableFuture<String> paymentFuture = fetchOrderAsync(executor)
-                    .thenCompose(orderId -> fetchPaymentAsync(orderId, executor));
+                    .thenCompose(orderId -> fetchPaymentAsync(orderId, executor)).
+                    exceptionally((t) -> t.getLocalizedMessage());
 
             System.out.println(paymentFuture.join());
         } finally {
@@ -35,7 +36,7 @@ public class OrderPaymentDemo {
             System.out.println("Fetching payment for order " + orderId
                     + " on " + Thread.currentThread().getName());
             sleep(2_000);
-            return "Payment found for order " + orderId;
+            throw new IllegalStateException("Payment not found");
         }, executor);
     }
 
