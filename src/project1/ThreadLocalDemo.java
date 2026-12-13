@@ -12,12 +12,15 @@ public class ThreadLocalDemo {
         try (ExecutorService executorService = Executors.newSingleThreadExecutor()){
 
             executorService.submit(() -> {
-               threadLocal.set(100);
-                System.out.println("Thread name : " + Thread.currentThread().getName() + " value : "+threadLocal.get());
+               try {
+                   threadLocal.set(100);
+                   System.out.println("Thread name : " + Thread.currentThread().getName() + " value : "+threadLocal.get());
+               }finally {
+                   threadLocal.remove();
+               }
             });
 
             executorService.submit(() -> {
-                threadLocal.set(100);
                 System.out.println("Thread name : " + Thread.currentThread().getName() + " value : "+threadLocal.get());
             });
         }
